@@ -265,7 +265,7 @@ When set, will override any other `alert` properties. Setting any other `alert` 
 
 # drop-sound
 ### Usage
-`drop-sound <"enabled"(default)|"disabled">`
+`drop-sound <"enabled"|"disabled">`
 
 ### .filter mapping
 Maps to the either the `DisableDropSound` or the `EnableDropSound` command.
