@@ -207,7 +207,7 @@ Writes the Green field of `SetBackgroundColor` **without** modifying the other f
 
 # font-size
 ### Usage
-`font-size: <size:int 0-255>
+`font-size: <size:int 0-255>`
 
 ### .filter mapping
 
