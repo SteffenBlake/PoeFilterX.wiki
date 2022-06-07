@@ -88,6 +88,21 @@ It's important to note that everything declared in a Parent will either Inherit,
 
 Which happens depends entirely on the type of command. For now I won't list off any commands except the custom `Style`(which is coming down below, trust me we will get to it!) because thats [[poewiki link|https://www.poewiki.net/wiki/Guide:Item_filter_guide#Conditions]] covers them quite nicely.
 
+**Note: a `.filterx` file does NOT support any of the `Actions`, only `Conditions` are supported**
+This means your `.filterx` cannot have any of:
+
+* SetBorderColor 
+* SetTextColor
+* SetBackgroundColor
+* SetFontSize 
+* PlayAlertSound 
+* PlayAlertSoundPositional
+* DisableDropSound
+* EnableDropSound
+* CustomAlertSound 
+* MinimapIcon 
+* PlayEffect 
+
 Let's break down each case:
 
 ### Inherit
@@ -299,5 +314,170 @@ Furthermore you can organize your filters much more. You may want to have all yo
 
 Which is substantially easier to manage than one giant monolithic `.filter` file, wouldn't you say?
 
-# 
+## Comments
 
+The same as normal `.filter` files, code comments are declared with the `#` character:
+
+```
+# You can comment your code like this!
+Style hidden; # inline comments are supported too!
+```
+
+# Styles
+
+Now we move on to the second half of PoeFilterX architecture, the `.fss` files which stand for "Filter Style Sheet". Those familiar with CSS likely already have recognized the syntax, but lets dig in shall we?
+
+To begin with a Style Sheet declares itself like so
+```
+class-name {
+   style-command: value;
+   ...
+}
+```
+
+`class-name` can be any alpha-numeric kebab case string you wish, and it declares the **Style Class**. Everything declared in the braces `{ ... }` (called a **Style Block**) after it are the **Style Commands** associated with that **Style Class**
+
+## The Style Command
+
+And now we get to the Style Command, hurrah!
+
+The Style Command is a non-operator list command (which means children blocks **append** to the list of their parents) in which you declare case sensitive **Style Classes**
+
+All of the **Style Commands** those classes declared in their blocks will be invoked against the matching filter **in order of Rank**
+
+## Style Rank
+
+The order you declare your **Style Classes** matters. Classes are executed in the order they were declared in the `.fss` file. This means that the order you declare the style classes in your Style Command in your Filter block **doesn't** matter.
+
+For example given the following Style Classes:
+
+```
+class-a {
+    ...
+}
+class-b {
+    ...
+}
+```
+
+`class-a` would have a Rank of 1, and `class-b` would have a Rank of 2.
+
+This means if a Filter Block has its `Style` command use both classes like so:
+
+```
+{
+   Style class-a class-b;
+}
+```
+It would be the same as if it also declared:
+```
+{
+   Style class-b class-a;
+}
+```
+
+`class-a` will apply its styles first, *then* `class-b` will apply its respective changes.
+
+## Style List
+
+[[You can see the complete documentation of every style here|Styles]]
+
+## Overriding by Rank
+
+You will notice in the list that for most given styles there are both commands for the Style as a whole, and then more precise commands to modify one specific part of the command, for example the command `icon` can take up to three arguments, `Size`, `Color`, and `Shape` in that order. But there are *also* the commands `icon-size`, `icon-color`, and `icon-shape` which let you modify one of those values directly.
+
+This is a powerful utility as it allows you to manipulate your styles in a multi-vector approach. Consider the following code:
+
+```
+high-value{
+   icon-size: 0;
+   icon-color: Red;
+}
+med-value {
+   icon-size: 1;
+   icon-color: Yellow;
+}
+low-value {
+   icon-size: 2;
+   icon-color: Blue;
+}
+gem {
+  icon-shape: Triangle;
+}
+armour {
+  icon-shape: Diamond;
+}
+currency {
+  icon-shape: Circle;
+}
+```
+
+With this paradigm you can do things like:
+```
+Style: low-value currency;
+```
+and
+```
+Style: high-value gem;
+```
+
+Allowing you declare a "matrix" of minimap icons. This applies the same to every other part of styles. You can declare `pillar-color` separate from `pillar-duration`
+
+## Usings
+
+Just like `.filterx` files you can also inherit `.fss` files the same way. If you could achieve the same as above but break it up over multiple files like so:
+
+`MyFilterName.filterx` : 
+```
+using MyFilterName.fss;
+{
+   .....
+}
+```
+
+`MyFilterName.fss` : 
+```
+using Values.fss;
+using Types.fss;
+```
+
+`Values.fss` : 
+```
+high-value{
+   icon-size: 0;
+   icon-color: Red;
+}
+med-value {
+   icon-size: 1;
+   icon-color: Yellow;
+}
+low-value {
+   icon-size: 2;
+   icon-color: Blue;
+}
+```
+Types.fss : 
+```
+gem {
+  icon-shape: Triangle;
+}
+armour {
+  icon-shape: Diamond;
+}
+currency {
+  icon-shape: Circle;
+}
+```
+
+The above files would have a dependency tree of:
+```
+ MyFilterName.filterx
+           V
+    MyFilterName.fss
+     /           \
+Values.fss    Types.fss
+```
+
+**Note: .filterx files can reference both .filterx files and .fss files, BUT, .fss files can ONLY reference .fss files**
+
+This is to prevent easily having circular dependency problems.
