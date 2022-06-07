@@ -19,7 +19,8 @@
 # Syntax
 * [[Project Organization|Architecture]]
 * [[Code Guide|Code-Guide]]
-* [[Style Sheets|Styles]]
+* [[Styles]]
+* [[Cheat Sheet]]
 
 
 
