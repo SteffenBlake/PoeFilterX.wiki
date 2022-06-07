@@ -331,14 +331,14 @@ The `"enabled"|"disabled"` override will enable/disable the pillar effect, but s
 
 # pillar-color
 ### Usage
-`pillar: <color:EffectColor>
+`pillar: <color:EffectColor>`
 
 ### .filter mapping
 The "Color" field of `PlayEffect` without modifying other values
 
 # pillar-duration
 ### Usage
-`pillar-duration: [duration:"Permanent"|"Temporary"]
+`pillar-duration: <duration:"Permanent"|"Temporary">`
 
 ### .filter mapping
 The "Visualization" field of `PlayEffect` without modifying other values
