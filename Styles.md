@@ -217,13 +217,20 @@ Writes the Green field of `SetBackgroundColor` **without** modifying the other f
 ### Usage
 `alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]`
 
+`alert: "Enabled"|"Disabled"`
+
 ### .filter mapping
 `global` arg will map to `PlayAlertSound` vs `positional` arg will map to `PlayAlertSoundPositional`
 
 ### Examples
-`alert: 10 150 positional`
+`alert: 10 150 positional;`
 
-`alert: 15 100 global`
+`alert: 15 100 global;`
+
+`alert: enabled;`
+
+### Remarks
+The `"enabled"|"disabled"` override will enable/disable the alert sound, but still preserve inherited properties. This you can re-enable an alert in a nested block and still maintain prior stylings without needing to re-declare them.
 
 # alert-id
 ### Usage
