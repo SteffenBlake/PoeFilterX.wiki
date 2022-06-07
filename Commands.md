@@ -13,11 +13,7 @@ Usage: `poefilterx help <command name>`
 # Update
 Updates PoeFilterX, defaults to fetching latest version but can specify one to set to.
 
-Also supports pulling forks of PoeFilterX from alternative authors/repos
-
-Take extreme caution when updating from someone else's repo. 
-
-Just because the executable is named PoeFilterX does NOT necessarily mean it's a legit version of the program. 
+Also supports pulling forks of PoeFilterX from alternative authors/repos. Take extreme caution when updating from someone else's repo. Just because the executable is named PoeFilterX does NOT necessarily mean it's a legit version of the program. 
 
 Usage: `poefilterx update [--v/--version x.x.x] [--p/--platform xxxxx]`
 
@@ -28,9 +24,7 @@ Usage: `poefilterx update [--v/--version x.x.x] [--p/--platform xxxxx]`
 
 # Build
 
-Compiles a Filter file from a .filterx file. If executed from within 
-
-a directory with a single .filterx file present, path does not need to be provided
+Compiles a Filter file from a .filterx file. If executed from within a directory with a single .filterx file present, path does not need to be provided
 
 Usage: `poefilterx build [--p|--path <path>] [--o|--output <path>] [--var val]+`
 
