@@ -126,7 +126,7 @@ Would be the same as if you declared:
 {
     Rarity Rare;
     Identified True;
-    Style hidden;
+    Style identified hidden;
 }
 ```
 
@@ -180,12 +180,14 @@ So for example:
 }
 ```
 Is the same as:
+```
 {
     Class "Body Armours" "Helmets";
 }
 {
     Class "Body Armours" "Helmets" "Gloves" "Boots";
 }
+```
 
 ## Semicolons
 
