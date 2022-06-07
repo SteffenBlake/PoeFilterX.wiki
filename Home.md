@@ -18,7 +18,8 @@
 
 # Syntax
 * [[Project Organization|Architecture]]
-* [[Code Guide|CodeGuide]]
+* [[Code Guide|Code-Guide]]
+* [[Style Sheets|Styles]]
 
 
 
