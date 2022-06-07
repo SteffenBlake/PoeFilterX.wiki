@@ -1,4 +1,4 @@
-Welcome to the PoeFilterX wiki!
+# Welcome to the PoeFilterX wiki!
 
 # [[Getting Started!|GettingStarted]]
 * [[Installation|GettingStarted/Installation]]
