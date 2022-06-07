@@ -25,4 +25,4 @@ Simply navigate to the [[Latest Release|https://github.com/SteffenBlake/PoeFilte
 
 # What to do next?
 
-Why not check out the [[Your first project|YourFirstProject]] guide to learn the ropes?
+Why not check out the [[Your first project|Your-First-Project]] guide to learn the ropes?
