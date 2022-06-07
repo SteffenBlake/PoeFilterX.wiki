@@ -45,7 +45,7 @@ Some words. Encapsulating with quotes `"..."` will let you include spaces in the
 
 ### Usage
 `border-color: <color:hexcolor>`
-`border-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
+`border-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
 
@@ -91,7 +91,7 @@ Writes the Green field of `SetBorderColor` **without** modifying the other field
 
 ### Usage
 `font-color: <color:hexcolor>`
-`font-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
+`font-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
 
@@ -137,7 +137,7 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 
 ### Usage
 `bg-color: <color:hexcolor>`
-`bg-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
+`bg-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
 
