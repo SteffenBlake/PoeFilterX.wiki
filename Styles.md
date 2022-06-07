@@ -248,7 +248,7 @@ Maps to the `Volume` field of `PlayAlertSound` / `PlayAlertSoundPositional` with
 
 # alert-style
 ### Usage
-`alert-style ["global"(default)|"positional"]`
+`alert-style <"global"|"positional">`
 
 ### .filter mapping
 Configures to whether the alert fields bind to `PlayAlertSound` vs `PlayAlertSoundPositional`
