@@ -291,7 +291,7 @@ The `"enabled"|"disabled"` override will enable/disable the minimap icon, but st
 
 # icon-size
 ### Usage
-`icon: <size:int 0-2>`
+`icon-size: <size:int 0-2>`
 
 ### .filter mapping
 The "Size" field of `MinimapIcon` without modifying other values
