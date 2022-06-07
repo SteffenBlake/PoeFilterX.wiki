@@ -2,7 +2,7 @@
 
 # Community
 
-## [[Join our Discord here by clicking here!|https://discord.gg/fmHqU3yza3]]
+## [[Join our Discord!|https://discord.gg/fmHqU3yza3]]
 
 # [[Getting Started!|Getting-Started]]
 * [[Installation]]
