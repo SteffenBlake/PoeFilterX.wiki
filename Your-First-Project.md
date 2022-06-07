@@ -24,7 +24,7 @@ Style hidden;
     Style gear high-value;
     {
         ItemLevel < 60;
-        Style gear med-value;
+        Style med-value;
     }
 }
 ```
@@ -86,49 +86,9 @@ And sure enough, this `.filter` file can be loaded up into Path of Exile just li
 
 # So how did that work?
 
-
-
 It might be a good idea to familiarize yourself with [[poewiki's documentation|https://www.poewiki.net/wiki/Guide:Item_filter_guide]] on `.filter` functionality as an initial foundation. We'll wait while you go do that real quick.
 
 ...
 
-Aight, so now that you understand the basics, let's crack into what PoeFilterX brings to the table that really changes the game. Let's take a look at an example `.filterx` block.
-
-```
-Style hidden;
-{
-    Rarity Rare;
-    Identified True;
-    Class "Body Armours" "Helmets" "Gloves" "Boots";
-    Style gear high-value;
-    {
-        ItemLevel < 60;
-        Style gear med-value;
-    }
-}
-```
-Well, there's certainly some differences there. Let's start by first addressing the concept of **Nested Blocks**. In PoeFilterX you can nest a block inside of another block. A file in of itself also exists as one single large block (call the Root block) that all blocks within are declared as a child of. You can see that the very first line:
-
-`Style hidden;`
-
-Is declared outside the scope of a block, which means it's simply existing in the "root" block. You declare a block of code using the `{ ... }` curly braces, and can nest them effectively infinitely.
-
-Whats important is that Nested Blocks inherit all the **Commands** of their parent block as if those same commands had been declared at the top of their block.
-
-So what's a command? Well, pretty much everything is. Each line of code declares a command, most of which should be familiar to anyone who's worked with `.filter` files, with the addition of the new (and very important! `Style` command, which we will get to later.
-
-The next difference you might notice is that **.filterx files use semicolon delimitation**, this is mandatory and not implicit (sorry javascript devs!). This however is an important feature as it means, unlike a `.filter` file, **you can declare multiline commands** to help break up longer lines and make them easier to read.
-
-For example this command:
-```
-HasInfluence "Shaper" "Elder" "Crusader" "Hunter" "Redeemer" "Warlord" "None";`
-```
-Works *exactly* the same as this command:
-```
-HasInfluence 
-    "Shaper" "Elder" "Crusader" "Hunter" 
-    "Redeemer" "Warlord" "None";`
-```
-
-
+Aight, so now that you understand the basics, let's crack into what PoeFilterX brings to the table that really changes the game. Let's take a look at that example `.filterx` block over in the [[Code Guide|Code-Guide]]
 
