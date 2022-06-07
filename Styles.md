@@ -217,7 +217,7 @@ Writes the Green field of `SetBackgroundColor` **without** modifying the other f
 ### Usage
 `alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]`
 
-`alert: "Enabled"|"Disabled"`
+`alert: <"Enabled"|"Disabled">`
 
 ### .filter mapping
 `global` arg will map to `PlayAlertSound` vs `positional` arg will map to `PlayAlertSoundPositional`
