@@ -37,4 +37,4 @@ Usage: `poefilterx build [--p|--path <path>] [--o|--output <path>] [--var val]+`
 * `[--p|--path ""path""]` - Path to the input .filterx file. If not specified will search for one in executing dir.
 * `[--o|--output ""path""]` - Path to the output .filter file. Default: ""<sourceFileName>.filter""
 * `[--v|--verbose true]` - Enables Verbose output, e.g. 'poefilterx build --v true'
-* `[--VarName someValue]` - Any additional Environmental variables you wish to pass in to consume via %VarName% or etc 
+* `[--VarName someValue]` - Any additional Environmental variables you wish to pass in to consume via %VarName% or etc. See: [Code-Guide#variable-injection]
