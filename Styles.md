@@ -14,6 +14,8 @@ Would imply a required argument that is an integer of the values 0 to 100 (inclu
 
 ## HexColor
 
+**Not to be mixed up with EffectColors** (see below)
+
 A hexicode (0-F) value in the form of either:
 
 * `0xAARRGGBB`
@@ -38,8 +40,38 @@ Some words. Encapsulating with quotes `"..."` will let you include spaces in the
 
 `"This and That"` will provide a single argument, with spaces.
 
-# show
+## EffectColor
+Specific list of color strings that are supported by `Icon` and `Pillar`. **Not to be mixed up with HexColors**
 
+* Red,
+* Green
+* Blue
+* Brown
+* White
+* Yellow
+* Cyan
+* Grey
+* Orange
+* Pink
+* Purple
+
+## IconShape
+Specific list of string for minimap icon shapes
+
+* Circle,
+* Diamond,
+* Hexagon,
+* Square,
+* Star,
+* Triangle,
+* Cross,
+* Moon,
+* Raindrop,
+* Kite,
+* Pentagon,
+* UpsideDownHouse
+
+# show
 ### Usage
 `show: <boolean>`
 
@@ -48,7 +80,6 @@ Some words. Encapsulating with quotes `"..."` will let you include spaces in the
 `Show` vs `Hide` commands
 
 # border-color
-
 ### Usage
 `border-color: <color:hexcolor>`
 
@@ -59,7 +90,6 @@ Some words. Encapsulating with quotes `"..."` will let you include spaces in the
 `SetBorderColor`
 
 # border-color-alpha
-
 ### Usage
 `border-color-alpha: <alpha:int 0-255>`
 
@@ -68,7 +98,6 @@ Some words. Encapsulating with quotes `"..."` will let you include spaces in the
 Writes the Alpha field of `SetBorderColor` **without** modifying the other fields.
 
 # border-color-red
-
 ### Usage
 `border-color-red: <red:int 0-255>`
 
@@ -77,7 +106,6 @@ Writes the Alpha field of `SetBorderColor` **without** modifying the other field
 Writes the Red field of `SetBorderColor` **without** modifying the other fields.
 
 # border-color-blue
-
 ### Usage
 `border-color-blue: <blue:int 0-255>`
 
@@ -86,7 +114,6 @@ Writes the Red field of `SetBorderColor` **without** modifying the other fields.
 Writes the Blue field of `SetBorderColor` **without** modifying the other fields.
 
 # border-color-green
-
 ### Usage
 `border-color-green: <green:int 0-255>`
 
@@ -95,7 +122,6 @@ Writes the Blue field of `SetBorderColor` **without** modifying the other fields
 Writes the Green field of `SetBorderColor` **without** modifying the other fields.
 
 # font-color
-
 ### Usage
 `font-color: <color:hexcolor>`
 
@@ -106,7 +132,6 @@ Writes the Green field of `SetBorderColor` **without** modifying the other field
 `SetTextColor`
 
 # font-color-alpha
-
 ### Usage
 `font-color-alpha: <alpha:int 0-255>`
 
@@ -115,7 +140,6 @@ Writes the Green field of `SetBorderColor` **without** modifying the other field
 Writes the Alpha field of `SetTextColor` **without** modifying the other fields.
 
 # font-color-red
-
 ### Usage
 `font-color-red: <red:int 0-255>`
 
@@ -124,7 +148,6 @@ Writes the Alpha field of `SetTextColor` **without** modifying the other fields.
 Writes the Red field of `SetTextColor` **without** modifying the other fields.
 
 # font-color-blue
-
 ### Usage
 `font-color-blue: <blue:int 0-255>`
 
@@ -133,7 +156,6 @@ Writes the Red field of `SetTextColor` **without** modifying the other fields.
 Writes the Blue field of `SetTextColor` **without** modifying the other fields.
 
 # font-color-green
-
 ### Usage
 `font-color-green: <green:int 0-255>`
 
@@ -142,7 +164,6 @@ Writes the Blue field of `SetTextColor` **without** modifying the other fields.
 Writes the Green field of `SetTextColor` **without** modifying the other fields.
 
 # bg-color
-
 ### Usage
 `bg-color: <color:hexcolor>`
 
@@ -153,7 +174,6 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 `SetBackgroundColor`
 
 # bg-color-alpha
-
 ### Usage
 `bg-color-alpha: <alpha:int 0-255>`
 
@@ -162,7 +182,6 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 Writes the Alpha field of `SetBackgroundColor` **without** modifying the other fields.
 
 # bg-color-red
-
 ### Usage
 `bg-color-red: <red:int 0-255>`
 
@@ -171,7 +190,6 @@ Writes the Alpha field of `SetBackgroundColor` **without** modifying the other f
 Writes the Red field of `SetBackgroundColor` **without** modifying the other fields.
 
 # bg-color-blue
-
 ### Usage
 `bg-color-blue: <blue:int 0-255>`
 
@@ -180,7 +198,6 @@ Writes the Red field of `SetBackgroundColor` **without** modifying the other fie
 Writes the Blue field of `SetBackgroundColor` **without** modifying the other fields.
 
 # bg-color-green
-
 ### Usage
 `bg-color-green: <green:int 0-255>`
 
@@ -189,7 +206,6 @@ Writes the Blue field of `SetBackgroundColor` **without** modifying the other fi
 Writes the Green field of `SetBackgroundColor` **without** modifying the other fields.
 
 # font-size
-
 ### Usage
 `font-size: <size:int 0-255>
 
@@ -198,7 +214,6 @@ Writes the Green field of `SetBackgroundColor` **without** modifying the other f
 `SetFontSize`
 
 # alert
-
 ### Usage
 `alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]`
 
@@ -211,16 +226,51 @@ Writes the Green field of `SetBackgroundColor` **without** modifying the other f
 `alert: 15 100 global`
 
 # alert-id
-
 ### Usage
 `alert-id <id:int 1-16>`
 
 ### .filter mapping
 Maps to the `Id` field of `PlayAlertSound` / `PlayAlertSoundPositional` without modifying other fields.
 
-
-
+# alert-volume
+### Usage
+`alert-volume <volume:int 0-300>`
 
 ### .filter mapping
+Maps to the `Volume` field of `PlayAlertSound` / `PlayAlertSoundPositional` without modifying other fields.
 
-`SetFontSize`
+# alert-style
+### Usage
+`alert-style ["global"(default)|"positional"]`
+
+### .filter mapping
+Configures to whether the alert fields bind to `PlayAlertSound` vs `PlayAlertSoundPositional`
+
+# alert-path
+### Usage
+`alert-path <path:string>`
+
+### .filter mapping
+Maps to the `CustomAlertSound` command.
+
+### Remarks
+When set, will override any other `alert` properties. Setting any other `alert` properties will override this one.
+
+# drop-sound
+### Usage
+`drop-sound <"enabled"(default)|"disabled">`
+
+### .filter mapping
+Maps to the either the `DisableDropSound` or the `EnableDropSound` command.
+
+# icon
+### Usage
+`icon: <size:int 0-2> [color:EffectColor] [shape:IconShape]`
+`icon: <"enabled"|"disabled">`
+
+
+
+
+
+
+
