@@ -8,6 +8,8 @@ Boolean: True/False
 String: "string"
 EffectColor: Red Green Blue Brown White Yellow Cyan Grey Orange Pink Purple
 IconShape: Circle Diamond Hexagon Square Star Triangle Cross Moon Raindrop Kite Pentagon UpsideDownHouse
+Operator: = < > >= <= ! (default always is '=' )
+Array: Type[], space delimited, E.G. String[] => "ValueA" "ValueB" "ValueC"
 ```
 
 # Styles
@@ -56,3 +58,7 @@ pillar: <color:EffectColor (Default: White)> [duration:"Permanent"|"Temporary" (
 pillar: <color:EffectColor>
 pillar-duration: <duration:"Permanent"|"Temporary">
 ```
+
+# Filter Conditions
+
+See: https://www.poewiki.net/wiki/Guide:Item_filter_guide#Conditions
