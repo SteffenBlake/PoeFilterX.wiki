@@ -196,3 +196,31 @@ Writes the Green field of `SetBackgroundColor` **without** modifying the other f
 ### .filter mapping
 
 `SetFontSize`
+
+# alert
+
+### Usage
+`alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]`
+
+### .filter mapping
+`global` arg will map to `PlayAlertSound` vs `positional` arg will map to `PlayAlertSoundPositional`
+
+### Examples
+`alert: 10 150 positional`
+
+`alert: 15 100 global`
+
+# alert-id
+
+### Usage
+`alert-id <id:int 1-16>`
+
+### .filter mapping
+Maps to the `Id` field of `PlayAlertSound` / `PlayAlertSoundPositional` without modifying other fields.
+
+
+
+
+### .filter mapping
+
+`SetFontSize`
