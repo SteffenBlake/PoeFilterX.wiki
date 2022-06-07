@@ -2,7 +2,7 @@
 
 # [[Getting Started!|GettingStarted]]
 * [[Installation|GettingStarted/Installation]]
-* [[Your first project|GettingStarted/FirstProject]]
+* [[Your first project|YourFirstProject]]
 * [[Code Guide|CodeGuide]]
 
 # Commands
