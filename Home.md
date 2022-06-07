@@ -1,5 +1,9 @@
 # Welcome to the PoeFilterX wiki!
 
+# Community
+
+Join our Discord here: https://discord.gg/fmHqU3yza3
+
 # [[Getting Started!|Getting-Started]]
 * [[Installation]]
 * [[Your first project|Your-First-Project]]
