@@ -16,6 +16,13 @@ If you wish to run PoeFilterX in standalone mode that works as well, but keep in
 
 Simply navigate to the [[Latest Release|https://github.com/SteffenBlake/PoeFilterX/releases/latest]] page and download the .zip file matching your architecture, the PoeFilterX executable will be contained within which can have arguments passed into it the same as usual.
 
+# More to come, including..
+
+* Linux Support (Work in Progress)
+* Android Support (Work in Progress for anyone who likes Termux+Dex)
+* Docker Image (for those who want to really make the process one click and run!)
+* VS Code Plugin for code completion/intellisense and keybinding
+
 # What to do next?
 
 Why not check out the [[Your first project|YourFirstProject]] guide to learn the ropes?
