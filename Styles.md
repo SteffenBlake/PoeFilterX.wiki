@@ -58,17 +58,17 @@ Specific list of color strings that are supported by `Icon` and `Pillar`. **Not 
 ## IconShape
 Specific list of string for minimap icon shapes
 
-* Circle,
-* Diamond,
-* Hexagon,
-* Square,
-* Star,
-* Triangle,
-* Cross,
-* Moon,
-* Raindrop,
-* Kite,
-* Pentagon,
+* Circle
+* Diamond
+* Hexagon
+* Square
+* Star
+* Triangle
+* Cross
+* Moon
+* Raindrop
+* Kite
+* Pentagon
 * UpsideDownHouse
 
 # show
@@ -265,12 +265,67 @@ Maps to the either the `DisableDropSound` or the `EnableDropSound` command.
 
 # icon
 ### Usage
-`icon: <size:int 0-2> [color:EffectColor] [shape:IconShape]`
+`icon: <size:int 0-2> [color:EffectColor (Default: White)] [shape:IconShape (Default: Square)]`
 `icon: <"enabled"|"disabled">`
 
+### example
+`icon: 1 Red Circle;`
+`icon: 2 Cyan UpsideDownHouse;`
+`icon: enabled`
 
+### .filter mapping
+`MinimapIcon`
 
+### Remarks
+The `"enabled"|"disabled"` override will enable/disable the minimap icon, but still preserve inherited properties. This you can re-enable an icon in a nested block and still maintain prior stylings without needing to re-declare them.
 
+# icon-size
+### Usage
+`icon: <size:int 0-2>`
 
+### .filter mapping
+The "Size" field of `MinimapIcon` without modifying other values
 
+# icon-color
+### Usage
+`icon-color: <color:EffectColor>`
 
+### .filter mapping
+The "Color" field of `MinimapIcon` without modifying other values
+
+# icon-shape
+### Usage
+`icon-shape: <shape:IconShape>`
+
+### .filter mapping
+The "Shape" field of `MinimapIcon` without modifying other values
+
+# pillar
+### Usage
+`pillar: <color:EffectColor (Default: White)> [duration:"Permanent"|"Temporary" (Default: "Temporary")]`
+`pillar: <"enabled"|"disabled">`
+
+### example
+`pillar: Red Permanent;`
+`pillar: Cyan Temporary;`
+`pillar: enabled`
+
+### .filter mapping
+`PlayEffect`
+
+### Remarks
+The `"enabled"|"disabled"` override will enable/disable the pillar effect, but still preserve inherited properties. This you can re-enable a pillar in a nested block and still maintain prior stylings without needing to re-declare them.
+
+# pillar-color
+### Usage
+`pillar: <color:EffectColor>
+
+### .filter mapping
+The "Color" field of `PlayEffect` without modifying other values
+
+# pillar-duration
+### Usage
+`pillar-duration: [duration:"Permanent"|"Temporary"]
+
+### .filter mapping
+The "Visualization" field of `PlayEffect` without modifying other values
