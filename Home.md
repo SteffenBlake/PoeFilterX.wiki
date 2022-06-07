@@ -1,7 +1,9 @@
 Welcome to the PoeFilterX wiki!
 
 # [[Getting Started!|GettingStarted]]
-* [[GettingStarted/Installation]]
+* [[Installation|GettingStarted/Installation]]
+* [[Your first project|GettingStarted/FirstProject]]
+* [[Code Guide|CodeGuide]]
 
 # Commands
 
