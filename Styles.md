@@ -273,11 +273,14 @@ Maps to the either the `DisableDropSound` or the `EnableDropSound` command.
 # icon
 ### Usage
 `icon: <size:int 0-2> [color:EffectColor (Default: White)] [shape:IconShape (Default: Square)]`
+
 `icon: <"enabled"|"disabled">`
 
 ### example
 `icon: 1 Red Circle;`
+
 `icon: 2 Cyan UpsideDownHouse;`
+
 `icon: enabled`
 
 ### .filter mapping
@@ -310,11 +313,14 @@ The "Shape" field of `MinimapIcon` without modifying other values
 # pillar
 ### Usage
 `pillar: <color:EffectColor (Default: White)> [duration:"Permanent"|"Temporary" (Default: "Temporary")]`
+
 `pillar: <"enabled"|"disabled">`
 
 ### example
 `pillar: Red Permanent;`
+
 `pillar: Cyan Temporary;`
+
 `pillar: enabled`
 
 ### .filter mapping
