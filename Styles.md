@@ -1,9 +1,13 @@
 # Syntax notes:
+
 `<required argument:type restrictions>`
+
 `[optional argument:type restrictions]`
 
 For example:
+
 `<level:int 0-100>`
+
 Would imply a required argument that is an integer of the values 0 to 100 (inclusive)
 
 # Argument Types:
@@ -11,6 +15,7 @@ Would imply a required argument that is an integer of the values 0 to 100 (inclu
 ## HexColor
 
 A hexicode (0-F) value in the form of either:
+
 * `0xAARRGGBB`
 * `0xRRGGBB`
 
@@ -30,6 +35,7 @@ Value of 0 or more.
 Some words. Encapsulating with quotes `"..."` will let you include spaces in the string.
 
 `This and That` will provide three arguments, without spaces.
+
 `"This and That"` will provide a single argument, with spaces.
 
 # show
@@ -45,6 +51,7 @@ Some words. Encapsulating with quotes `"..."` will let you include spaces in the
 
 ### Usage
 `border-color: <color:hexcolor>`
+
 `border-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
@@ -91,6 +98,7 @@ Writes the Green field of `SetBorderColor` **without** modifying the other field
 
 ### Usage
 `font-color: <color:hexcolor>`
+
 `font-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
@@ -137,6 +145,7 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 
 ### Usage
 `bg-color: <color:hexcolor>`
+
 `bg-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
