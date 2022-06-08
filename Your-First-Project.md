@@ -2,7 +2,11 @@ Alright, everything is installed and you have confirmed the command `poefilterx 
 
 # The Basics
 
-A PoeFilterX project is effectively composed of two types of files. `.filterx` files, which handle the filtering logic nearly the same as GGG's `.filter` file, with a few advanced tweaks that make all the world of a difference.
+A PoeFilterX project is effectively composed of two types of files. `.filterx` files, which handle the filtering logic nearly the same as GGG's `.filter` file, with a few advanced tweaks that make all the world of a difference, and `.fss` files which are "Filter Style Sheets", and those ones handle all the "how does it look" logic like font size, color, background color, alert sounds, light pillars, etc.
+
+`Filterx` -> What gets shown and what doesnt
+
+`Style Sheet` -> And how does it look/sound
 
 Start by creating a folder anywhere you wish, this will be your project folder. Let's name it something handy like `/MyFirstFilter`
 
