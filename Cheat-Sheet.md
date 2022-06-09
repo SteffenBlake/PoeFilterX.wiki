@@ -63,6 +63,6 @@ pillar-duration: <duration:"Permanent"|"Temporary">
 
 # Filter Conditions
 
-See: https://www.poewiki.net/wiki/Guide:Item_filter_guide#Conditions
+See: https://www.pathofexile.com/item-filter/about
 
 Note: The `Prophecy` condition is currently not supported as Prophecies are now disabled in game.
