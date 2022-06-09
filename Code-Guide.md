@@ -86,7 +86,7 @@ So what's a command? Well, pretty much everything is. Each line of code declares
 
 It's important to note that everything declared in a Parent will either Inherit, Be Overridden by, Appended by, or Extended by the Child.
 
-Which happens depends entirely on the type of command. For now I won't list off any commands except the custom `Style`(which is coming down below, trust me we will get to it!) because thats [[poewiki link|https://www.poewiki.net/wiki/Guide:Item_filter_guide#Conditions]] covers them quite nicely.
+Which happens depends entirely on the type of command. For now I won't list off any commands except the custom `Style`(which is coming down below, trust me we will get to it!) because the [[official web page|https://www.pathofexile.com/item-filter/about]] covers them quite nicely.
 
 **Note: a `.filterx` file does NOT support any of the `Actions`, only `Conditions` are supported**
 This means your `.filterx` cannot have any of:
