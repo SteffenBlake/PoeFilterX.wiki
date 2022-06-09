@@ -14,6 +14,8 @@ Array: Type[], space delimited, E.G. String[] => "ValueA" "ValueB" "ValueC"
 
 # Styles
 ```
+show: <Boolean>
+
 border-color: <color:hexcolor>
 border-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
 border-color-alpha: <alpha:int 0-255>
