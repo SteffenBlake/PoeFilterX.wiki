@@ -65,4 +65,14 @@ pillar-duration: <duration:"Permanent"|"Temporary">
 
 See: https://www.pathofexile.com/item-filter/about
 
-Note: The `Prophecy` condition is currently not supported as Prophecies are now disabled in game.
+Note: 
+* The `Prophecy` and `ArchnemesisModifier` conditions are currently not supported.
+* The Continue command is currently not supported (planned to be remedied shortly)
+
+# Advanced Filter Commands
+
+```
+Style [stylename string[]...]
+HasValue [value string[]....]
+IsTrue [value:Boolean]
+```
