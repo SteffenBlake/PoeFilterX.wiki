@@ -12,7 +12,7 @@ No Actions are currently supported. Please use Filter Style Sheets and the Style
 
 ## Style
 ### Usage
-`Style [stylename string[]...];
+`Style [stylename string[]...];`
 
 ### Example
 `Style my-first-style my-second-style;`
