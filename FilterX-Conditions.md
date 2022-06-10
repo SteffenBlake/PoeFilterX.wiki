@@ -1,5 +1,5 @@
 # Conditions
-Currently all but the following Conditions listed on https://www.pathofexile.com/item-filter/about are supported.
+Currently all of the following Conditions listed on https://www.pathofexile.com/item-filter/about are supported, **except for the following:**
 
 * Prophecy
 * ArchnemesisMod
