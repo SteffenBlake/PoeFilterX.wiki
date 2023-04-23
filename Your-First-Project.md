@@ -20,11 +20,11 @@ We can use the `init` command to quickly bootstrap a template PoeFilterX project
 
 Once that is done, feel free to check out the files and project
 
-Paste the following into the respective files and save them.
+Paste add following into the respective files and save them.
 
-`MyFirstFilter.filterx`:
+`main.filterx`:
 ```
-using MyFirstFilter.fss;
+using main.fss;
 
 Style hidden;
 {
@@ -39,7 +39,7 @@ Style hidden;
 }
 ```
 
-`MyFirstFilter.fss`:
+`main.fss`:
 ```
 hidden {
     show: false;
@@ -67,9 +67,9 @@ Next, open up your preferred Terminal in that location
 * VS-Code - Terminal > New Terminal
 * Windows - Shift+Right click inside the folder > "Open Powershell window here"
 
-And in the terminal run the command `poefilterx build`, if all goes well it should auto-detect `MyFirstFilter.filterx` and transpile it into `MyFirstFilter.filter` in the same directory.
+And in the terminal run the command `npm run build`, if all goes well it should auto-detect `main.filterx` and transpile it into `main.filter` in the same directory.
 
-If you open that file up, you should see the following:
+If you open that new .filter file up, you should see the following:
 
 ```
 Show
