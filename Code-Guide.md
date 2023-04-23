@@ -219,35 +219,9 @@ HasInfluence
     "Redeemer" "Warlord" "None";`
 ```
 
-## Variable Injection
-
-The final supported advanced functionality is the ability to inject in Environment and Command Line Argument variables in your `.filterx` file.
-
-To declare a variable replacement you simply just encapsulate it with the % symbol, for example:
-
-```
-{
-   Class %YourVariableNameHere%;
-}
-```
-
-Any Environment variables prefixed with `POEFILTERX_` will automatically be loaded in and can be accessed (sans the prefix), so for the above example the environment variable with the key `POEFILTERX_YourVariableNameHere` would be a match.
-
-You can also pass in variables to the build command using the `--` prefix, for example:
-
-`poefilterx build --YourVariableNameHere "Gloves"`
-
-Would produce the following block:
-
-```
-{
-   Class "Gloves";
-}
-```
-
 ## Using statements
 
-Finally, and one of the more powerful features of PoeFilterX, is the ability to reference other separate `.filterx` files. When you do this it effectively injects that entire file's blocks in the spot you called the `using` statement.
+Finally, and one of the more powerful features of PoeFilterX, is the ability to reference other separate files. When you do this it effectively injects that entire file's blocks in the spot you called the `using` statement.
 
 For example if you had these two files:
 
@@ -478,6 +452,68 @@ The above files would have a dependency tree of:
 Values.fss    Types.fss
 ```
 
+## Variable Injection
+
+The final supported advanced functionality is the ability to inject in Environment and Command Line Argument variables in your `.filterx` file.
+
+To declare a variable replacement you simply just encapsulate it with the % symbol, for example:
+
+```
+{
+   Class %YourVariableNameHere%;
+}
+```
+
+Any Environment variables prefixed with `POEFILTERX_` will automatically be loaded in and can be accessed (sans the prefix), so for the above example the environment variable with the key `POEFILTERX_YourVariableNameHere` would be a match.
+
+You can also pass in variables to the build command using the `--` prefix, for example:
+
+`poefilterx build --YourVariableNameHere "Gloves"`
+
+Would produce the following block:
+
+```
+{
+   Class "Gloves";
+}
+```
+
+You may also (and this is the recommended way) inject variables via .json files, for example the following .json file would also work:
+
+```
+{
+    "YourVariableNameHere": ["Gloves"]
+}
+```
+
+All injected variable json files must be in the form of a Dictionary of String Arrays, anything else will cause errors.
+
+## Usings
+
+.json files are injected via using statements as well, from .filterx files. IE:
+
+```
+using MyVariables.json
+```
+
 **Note: .filterx files can reference both .filterx files and .fss files, BUT, .fss files can ONLY reference .fss files**
 
 This is to prevent easily having circular dependency problems.
+
+# node_modules
+
+One final addition is the special reserved character `@` for using statements, which shortcuts out to the `node_modules` folder at the root of the executing directory.
+
+For those unfamiliar, this is the folder the package manager NPM uses for package management, and serves the key purpose of enabling installation of fellow community members filterx packages!
+
+As an example, the following using statament *regardless* of what file it is in:
+
+```
+using @Freddy/freddies-fancy-filter-pack/main.filterx;
+```
+
+Will resolve to `<project root>/node_modules/Freddy/freddies-fancy-filter-pack/main.filterx`
+
+This includes even if one NPM module has an `@` inclusion for another "nested" NPM module. The details of how NPM, module nesting, and whatnot is out of the scope of this project as that is effectively the entire process of "how to be a javascript developer", but for specific details on how to install and consume from a community member's package you will need to ask them.
+
+(Its probably something along the lines of `npm install their-package-name`)
