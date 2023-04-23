@@ -500,6 +500,25 @@ using MyVariables.json
 
 This is to prevent easily having circular dependency problems.
 
+## HasValue Command
+
+An extra command, `HasValue` is added to assist with variable injection as a mechanism by which to enable/disable blocks based on if a variable is supplied vs not.
+
+The usage is
+
+`HasValue %VariableName%`
+
+HasValue when present in a block will enable/disable the rendering of that block (and all children) based on whether *any* characters/text is present inside of `VariableName` (or any other Variable Name you provide)
+
+This can be handy as you may frequently find yourself loading up variables as "arrays" of data (often lists of base types), but sometimes you can end up with empty arrays which would produce a filter like:
+
+```
+BaseType  ;
+```
+
+Which will cause all sorts of problems. Adding in the `HasValue` check will let you completely drop entire blocks that depend upon an injected variable that *might* be empty.
+
+A good example of this would be if you use variables to load price data from poe.ninja and then organize it into "tiers" of value. It's quite possible one of your tiers though ends up empty, and you'd want to disable the associated rules for that tier at compile time!
 # node_modules
 
 One final addition is the special reserved character `@` for using statements, which shortcuts out to the `node_modules` folder at the root of the executing directory.
