@@ -1,5 +1,11 @@
 Alright, everything is installed and you have confirmed the command `poefilterx version` outputs something reasonable. Let's make our first filter!
 
+# Before you get started
+
+Please ensure you have installed PoeFilterX via NPM (AKA the Toucan Way), otherwise portions of this guide won't work!
+
+See here: [[Installation|Installation]]
+
 # The Basics
 
 A PoeFilterX project is effectively composed of two types of files. `.filterx` files, which handle the filtering logic nearly the same as GGG's `.filter` file, with a few advanced tweaks that make all the world of a difference, and `.fss` files which are "Filter Style Sheets", and those ones handle all the "how does it look" logic like font size, color, background color, alert sounds, light pillars, etc.
@@ -8,11 +14,11 @@ A PoeFilterX project is effectively composed of two types of files. `.filterx` f
 
 `Style Sheet` -> And how does it look/sound
 
-Start by creating a folder anywhere you wish, this will be your project folder. Let's name it something handy like `/MyFirstFilter`
+# Initialization
 
-Next up within that folder we need to create two files, `MyFirstFilter.filterx` and `MyFirstFilter.fss`
+We can use the `init` command to quickly bootstrap a template PoeFilterX project, just point your terminal to a directory you wish to create the project folder in and execute `poefilterx init`, and it will walk you through the bootstrap process.
 
-Create both of these in the folder, and then open them up with your text editor of choice. I am a big fan of [[Visual Studio Code|https://code.visualstudio.com/]]
+Once that is done, feel free to check out the files and project
 
 Paste the following into the respective files and save them.
 
