@@ -10,17 +10,11 @@ Prints out more detailed info regarding various commands
 
 Usage: `poefilterx help <command name>`
 
-# Update
-Updates PoeFilterX, defaults to fetching latest version but can specify one to set to.
+# Init
 
-Also supports pulling forks of PoeFilterX from alternative authors/repos. Take extreme caution when updating from someone else's repo. Just because the executable is named PoeFilterX does NOT necessarily mean it's a legit version of the program. 
+Invokes a simple wizard to bootstrap a template PoeFilterX NPM project. This is likely you're starting place!
 
-Usage: `poefilterx update [--v/--version x.x.x] [--p/--platform xxxxx]`
-
-* `[--v|--version ""version""]` - Specific release ver to update/downgrade to. Defaults to 'latest'
-* `[--p|--platform ""platform""]` - Executable Platform to pull. Defaults to win-x64
-* `!!! [--a|--author ""name""]` - Github Repo Owner to pull from. Defaults to 'SteffenBlake (Me!)'
-* `!!! [--r|--repo ""name""]` - Github Repo Name to pull from. Defaults to 'PoeFilterX'
+Usage: `poefilterx init`
 
 # Build
 
