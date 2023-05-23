@@ -8,11 +8,19 @@ See here: [[Installation|Installation]]
 
 # The Basics
 
-A PoeFilterX project is effectively composed of two types of files. `.filterx` files, which handle the filtering logic nearly the same as GGG's `.filter` file, with a few advanced tweaks that make all the world of a difference, and `.fss` files which are "Filter Style Sheets", and those ones handle all the "how does it look" logic like font size, color, background color, alert sounds, light pillars, etc.
+A PoeFilterX project is effectively composed of three types of files. 
+
+`.filterx` files, which handle the filtering logic nearly the same as GGG's `.filter` file, with a few advanced tweaks that make all the world of a differenc. 
+
+`.fss` files which are "Filter Style Sheets", and those ones handle all the "how does it look" logic like font size, color, background color, alert sounds, light pillars, etc.
+
+`.json` files which can hold variables for you to load into and consume from in the project (largely used for when you want to add in handy shorthands, re-usable chunks of code, or dynamic filtering that can change)
 
 `Filterx` -> What gets shown and what doesnt
 
-`Style Sheet` -> And how does it look/sound
+`Style Sheet` -> How does it look/sound
+
+`json` -> Variables (Optional)
 
 # Initialization
 
