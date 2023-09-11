@@ -219,6 +219,70 @@ HasInfluence
     "Redeemer" "Warlord" "None";`
 ```
 
+## Abstract Blocks
+
+In v3.22.0 the ability to define an Abstract Block was added. Abstract Filter Blocks work the same as a normal one, but with one key difference. Abstract Blocks will **not** serialize their output to the resulting .filter file. Keep in mind however that any *normal* child blocks defined within the parent Abstract Block, will still inherit from it as normal and serialize just fine.
+
+You define an abstract block the same way as a normal one, however you use the `[` / `]` brackets, instead of the usual `{` / `}` braces.
+
+This is intentional in design, the point being that you may want to define a form of parent block that many child blocks can inherit from, *without* the parent block also producing its own lone output.
+
+For example consider this normal case:
+
+```
+{
+    Identified True;
+    {
+        Rarity Normal;
+    }
+    {
+        Rarity Magic;
+    }
+}
+```
+This would produce an output along the lines of:
+```
+Show
+    Identified True
+    Rarity Magic
+Show
+    Identified True
+    Rarity Normal
+Show
+    Identified True
+```
+Note the presence of that third block that was produced, which is the parent encapsulating block producing output:
+```
+{
+    Identified True;
+    ...
+}
+```
+You may, in some cases, not want this "incomplete" parent block to actually produce output, and instead be ignored. Doing so simply requires the use of the `[` / `]` square brackets instead, like so:
+
+```
+[
+    Identified True;
+    {
+        Rarity Normal;
+    }
+    {
+        Rarity Magic;
+    }
+]
+```
+Which will produce:
+```
+Show
+    Identified True
+    Rarity Magic
+Show
+    Identified True
+    Rarity Normal
+```
+
+Now that trailing encapsulating parent block doesn't produce output, *but* the children blocks do **while still inheriting the filter commands and styles of the parent**
+
 ## Using statements
 
 Finally, and one of the more powerful features of PoeFilterX, is the ability to reference other separate files. When you do this it effectively injects that entire file's blocks in the spot you called the `using` statement.
