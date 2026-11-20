@@ -8,7 +8,7 @@ Boolean: True/False
 String: "string"
 EffectColor: Red Green Blue Brown White Yellow Cyan Grey Orange Pink Purple
 IconShape: Circle Diamond Hexagon Square Star Triangle Cross Moon Raindrop Kite Pentagon UpsideDownHouse
-Operator: = < > >= <= ! (default always is '=' )
+Operator: = == < > >= <= ! (default always is '=' )
 Array: Type[], space delimited, E.G. String[] => "ValueA" "ValueB" "ValueC"
 ```
 
@@ -17,23 +17,23 @@ Array: Type[], space delimited, E.G. String[] => "ValueA" "ValueB" "ValueC"
 show: <Boolean>
 
 border-color: <color:hexcolor>
-border-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
+border-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
 border-color-alpha: <alpha:int 0-255>
 border-color-red: <red:int 0-255>
 border-color-blue: <blue:int 0-255>
 border-color-green: <green:int 0-255>
 
 font-color: <color:hexcolor>
-font-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
+font-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
 font-color-alpha: <alpha:int 0-255>
 font-color-red: <red:int 0-255>
 font-color-blue: <blue:int 0-255>
 font-color-green: <green:int 0-255>
 
-font-size: <size:int 0-255>
+font-size: <size:int 18-100>
 
 bg-color: <color:hexcolor>
-bg-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]
+bg-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
 bg-color-alpha: <alpha:int 0-255>
 bg-color-red: <red:int 0-255>
 bg-color-blue: <blue:int 0-255>
@@ -41,23 +41,23 @@ bg-color-green: <green:int 0-255>
 
 alert: <"enabled"|"disabled">
 alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]
-alert-id <id:int 1-16>
-alert-volume <volume:int 0-300>
-alert-style <"global"|"positional">
+alert-id: <id:int 1-16>
+alert-volume: <volume:int 0-300>
+alert-style: <"global"|"positional">
 
-alert-path <path:string>
+alert-path: <path:string>
 
-drop-sound <"enabled"|"disabled">
+drop-sound: <"enabled"|"disabled">
 
 icon: <"enabled"|"disabled">
-icon: <size:int 0-2> [color:EffectColor (Default: White)] [shape:IconShape (Default: Square)]
+icon: <size:int 0-2> [color:EffectColor] [shape:IconShape]
 icon-size: <size:int 0-2>
 icon-color: <color:EffectColor>
 icon-shape: <shape:IconShape>
 
 pillar: <"enabled"|"disabled">
-pillar: <color:EffectColor (Default: White)> [duration:"Permanent"|"Temporary" (Default: "Temporary")]
-pillar: <color:EffectColor>
+pillar: <color:EffectColor> [duration:"Permanent"|"Temporary" (Default: "Permanent")]
+pillar-color: <color:EffectColor>
 pillar-duration: <duration:"Permanent"|"Temporary">
 ```
 

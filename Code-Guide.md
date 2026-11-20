@@ -452,11 +452,11 @@ currency {
 
 With this paradigm you can do things like:
 ```
-Style: low-value currency;
+Style low-value currency;
 ```
 and
 ```
-Style: high-value gem;
+Style high-value gem;
 ```
 
 Allowing you declare a "matrix" of minimap icons. This applies the same to every other part of styles. You can declare `pillar-color` separate from `pillar-duration`
@@ -557,7 +557,7 @@ All injected variable json files must be in the form of a Dictionary of String A
 .json files are injected via using statements as well, from .filterx files. IE:
 
 ```
-using MyVariables.json
+using MyVariables.json;
 ```
 
 **Note: .filterx files can reference both .filterx files and .fss files, BUT, .fss files can ONLY reference .fss files**

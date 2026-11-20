@@ -83,7 +83,7 @@ Specific list of string for minimap icon shapes
 ### Usage
 `border-color: <color:hexcolor>`
 
-`border-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
+`border-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
 
@@ -125,7 +125,7 @@ Writes the Green field of `SetBorderColor` **without** modifying the other field
 ### Usage
 `font-color: <color:hexcolor>`
 
-`font-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
+`font-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
 
@@ -167,11 +167,13 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 ### Usage
 `bg-color: <color:hexcolor>`
 
-`bg-color: <red:int 0-255> <blue:int 0-255> <green:int 0-255> [alpha:int 0-255]`
+`bg-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
 
 `SetBackgroundColor`
+
+When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about).
 
 # bg-color-alpha
 ### Usage
@@ -179,7 +181,9 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 
 ### Remarks
 
-Writes the Alpha field of `SetBackgroundColor` **without** modifying the other fields.
+Writes the Alpha field of `SetBackgroundColor`
+
+When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
 
 # bg-color-red
 ### Usage
@@ -187,7 +191,9 @@ Writes the Alpha field of `SetBackgroundColor` **without** modifying the other f
 
 ### Remarks
 
-Writes the Red field of `SetBackgroundColor` **without** modifying the other fields.
+Writes the Red field of `SetBackgroundColor`
+
+When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
 
 # bg-color-blue
 ### Usage
@@ -195,7 +201,9 @@ Writes the Red field of `SetBackgroundColor` **without** modifying the other fie
 
 ### Remarks
 
-Writes the Blue field of `SetBackgroundColor` **without** modifying the other fields.
+Writes the Blue field of `SetBackgroundColor`
+
+When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
 
 # bg-color-green
 ### Usage
@@ -203,11 +211,13 @@ Writes the Blue field of `SetBackgroundColor` **without** modifying the other fi
 
 ### Remarks
 
-Writes the Green field of `SetBackgroundColor` **without** modifying the other fields.
+Writes the Green field of `SetBackgroundColor`
+
+When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
 
 # font-size
 ### Usage
-`font-size: <size:int 0-255>`
+`font-size: <size:int 18-100>`
 
 ### .filter mapping
 
@@ -234,28 +244,28 @@ The `"enabled"|"disabled"` override will enable/disable the alert sound, but sti
 
 # alert-id
 ### Usage
-`alert-id <id:int 1-16>`
+`alert-id: <id:int 1-16>`
 
 ### .filter mapping
 Maps to the `Id` field of `PlayAlertSound` / `PlayAlertSoundPositional` without modifying other fields.
 
 # alert-volume
 ### Usage
-`alert-volume <volume:int 0-300>`
+`alert-volume: <volume:int 0-300>`
 
 ### .filter mapping
 Maps to the `Volume` field of `PlayAlertSound` / `PlayAlertSoundPositional` without modifying other fields.
 
 # alert-style
 ### Usage
-`alert-style <"global"|"positional">`
+`alert-style: <"global"|"positional">`
 
 ### .filter mapping
 Configures to whether the alert fields bind to `PlayAlertSound` vs `PlayAlertSoundPositional`
 
 # alert-path
 ### Usage
-`alert-path <path:string>`
+`alert-path: <path:string>`
 
 ### .filter mapping
 Maps to the `CustomAlertSound` command.
@@ -265,14 +275,14 @@ When set, will override any other `alert` properties. Setting any other `alert` 
 
 # drop-sound
 ### Usage
-`drop-sound <"enabled"|"disabled">`
+`drop-sound: <"enabled"|"disabled">`
 
 ### .filter mapping
 Maps to the either the `DisableDropSound` or the `EnableDropSound` command.
 
 # icon
 ### Usage
-`icon: <size:int 0-2> [color:EffectColor (Default: White)] [shape:IconShape (Default: Square)]`
+`icon: <size:int 0-2> [color:EffectColor] [shape:IconShape]`
 
 `icon: <"enabled"|"disabled">`
 
@@ -312,7 +322,7 @@ The "Shape" field of `MinimapIcon` without modifying other values
 
 # pillar
 ### Usage
-`pillar: <color:EffectColor (Default: White)> [duration:"Permanent"|"Temporary" (Default: "Temporary")]`
+`pillar: <color:EffectColor> [duration:"Permanent"|"Temporary" (Default: "Permanent")]`
 
 `pillar: <"enabled"|"disabled">`
 
@@ -331,7 +341,7 @@ The `"enabled"|"disabled"` override will enable/disable the pillar effect, but s
 
 # pillar-color
 ### Usage
-`pillar: <color:EffectColor>`
+`pillar-color: <color:EffectColor>`
 
 ### .filter mapping
 The "Color" field of `PlayEffect` without modifying other values
