@@ -9,6 +9,7 @@
 * [[Installation]]
 * [[Your first project|Your-First-Project]]
 * [[Using VS Code|VS-Code]]
+* [[Language Server|Language-Server]]
 * [[Agent Skills|Agent-Skills]]
 
 # Commands
