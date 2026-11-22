@@ -12,7 +12,7 @@ Choose **Path of Exile 1** or **Path of Exile 2**, set the area level, and click
 
 The preview shows the item's label and minimap icon. The results show the matching block, inherited rules, and contributing styles. Click a source location to open its declaration.
 
-<img width="1316" height="723" alt="image" src="https://github.com/user-attachments/assets/82157d1a-7131-4091-b995-fd70bb07b26f" />
+<img alt="vscode item preview screenshot" src="https://github.com/user-attachments/assets/82157d1a-7131-4091-b995-fd70bb07b26f" />
 
 # Item Properties
 
