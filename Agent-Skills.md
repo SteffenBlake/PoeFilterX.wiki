@@ -12,7 +12,10 @@ Choose the PoeFilterX skills you want and the coding agents you use. The install
 
 # Available Skills
 
+* `poefilterx-install-or-migrate` — Guided installation or version migration, with environment checks and confirmation before changes. Remove this setup skill after successful installation when prompted.
 * `poefilterx-filterx` — Filtering rules, nesting, imports, variables, and guards.
+* `poefilterx-basetypes` — PoE 1 and PoE 2 base type names for `BaseType` conditions.
+* `poefilterx-item-classes` — PoE 1 and PoE 2 item class names for `Class` conditions.
 * `poefilterx-fss` — Style classes, colors, fonts, icons, sounds, and pillars.
 * `poefilterx-build` — Tool installation, project creation, builds, errors, and game filter folders.
 * `poefilterx-inspect` — Testing copied items and tracing matching rules and styles.

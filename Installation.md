@@ -1,6 +1,14 @@
-The easiest way to get started is with the PoeFilterX extension for VS Code. You can also install the command line tool or download a standalone executable.
+# The Agentic/Toucan way: Via Skill Files
 
-# VS Code Extension
+Install the setup skill into your project/repo in your preferred IDE:
+
+```sh
+npx skills add SteffenBlake/PoeFilterX --skill poefilterx-install-or-migrate
+```
+
+Then ask your AI agent: "install poefilterx for me". It will help you through installation.
+
+# VS Code Extension (The next best way)
 
 Step 1: Open the Extensions view in VS Code and search for `PoeFilterX`.
 
@@ -10,7 +18,7 @@ Step 3: Open the Command Palette and run **PoeFilterX: Initialize Project** to c
 
 You can also install the extension from a release file. Download the `.vsix` matching your operating system and architecture from the [[Latest Release|https://github.com/SteffenBlake/PoeFilterX/releases/latest]], then select **Install from VSIX...** from the Extensions view's menu.
 
-# Command Line Tool
+# Command Line Tool (dotnet tool)
 
 Step 1: Install the .NET 11 SDK.
 
@@ -20,7 +28,7 @@ Step 3: Run `poefilterx --version` to check your installation.
 
 To update the tool later, run `dotnet tool update --global PoeFilterX`.
 
-# Standalone Executable
+# Standalone Executable (Manual install)
 
 Head over to the [[Latest Release|https://github.com/SteffenBlake/PoeFilterX/releases/latest]] and download the archive matching your operating system and architecture.
 

@@ -11,6 +11,7 @@
 * [[Using VS Code|VS-Code]]
 * [[Language Server|Language-Server]]
 * [[Agent Skills|Agent-Skills]]
+* [[Migration help|Migration-help]]
 
 # Commands
 
