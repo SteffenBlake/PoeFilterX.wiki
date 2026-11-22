@@ -181,9 +181,7 @@ When numeric RGB values omit alpha, it defaults to 240. Border and font colors d
 
 ### Remarks
 
-Writes the Alpha field of `SetBackgroundColor`
-
-When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
+Writes the Alpha field of `SetBackgroundColor` **without** modifying the other fields.
 
 # bg-color-red
 ### Usage
@@ -191,9 +189,7 @@ When numeric RGB values omit alpha, it defaults to 240. Border and font colors d
 
 ### Remarks
 
-Writes the Red field of `SetBackgroundColor`
-
-When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
+Writes the Red field of `SetBackgroundColor` **without** modifying the other fields.
 
 # bg-color-blue
 ### Usage
@@ -201,9 +197,7 @@ When numeric RGB values omit alpha, it defaults to 240. Border and font colors d
 
 ### Remarks
 
-Writes the Blue field of `SetBackgroundColor`
-
-When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
+Writes the Blue field of `SetBackgroundColor` **without** modifying the other fields.
 
 # bg-color-green
 ### Usage
@@ -211,13 +205,11 @@ When numeric RGB values omit alpha, it defaults to 240. Border and font colors d
 
 ### Remarks
 
-Writes the Green field of `SetBackgroundColor`
-
-When numeric RGB values omit alpha, it defaults to 240. Border and font colors default to 255, matching [GGG](https://www.pathofexile.com/item-filter/about). **without** modifying the other fields.
+Writes the Green field of `SetBackgroundColor` **without** modifying the other fields.
 
 # font-size
 ### Usage
-`font-size: <size:int 18-100>`
+`font-size: <size:int 1-45>`
 
 ### .filter mapping
 
@@ -225,7 +217,9 @@ When numeric RGB values omit alpha, it defaults to 240. Border and font colors d
 
 # alert
 ### Usage
-`alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]`
+`alert: <id:int 1-16> [volume:int 0-300] [style:"global"|"positional"]`
+
+Omitted arguments preserve values supplied by earlier styles. The sound uses `global` when a style has yet to supply its position setting.
 
 `alert: <"Enabled"|"Disabled">`
 
@@ -267,11 +261,17 @@ Configures to whether the alert fields bind to `PlayAlertSound` vs `PlayAlertSou
 ### Usage
 `alert-path: <path:string>`
 
+`alert-path: <"enabled"|"disabled">`
+
 ### .filter mapping
 Maps to the `CustomAlertSound` command.
 
 ### Remarks
-When set, will override any other `alert` properties. Setting any other `alert` properties will override this one.
+Setting a path selects a custom sound. `alert-path: disabled;` switches back to the stored built-in sound settings, and `alert-path: enabled;` selects the stored custom path again.
+
+Setting `alert-id`, `alert-volume`, `alert-style`, or a numeric `alert` selects the built-in sound. `alert: enabled;` selects it too.
+
+`alert: disabled;` disables the built-in sound. Use `alert-path: disabled;` to disable the custom sound.
 
 # drop-sound
 ### Usage
@@ -291,12 +291,16 @@ Maps to the either the `DisableDropSound` or the `EnableDropSound` command.
 
 `icon: 2 Cyan UpsideDownHouse;`
 
-`icon: enabled`
+`icon: enabled;`
 
 ### .filter mapping
 `MinimapIcon`
 
 ### Remarks
+An icon needs a size, color, and shape before it appears in the output. You can supply these in separate classes, as shown in the [[Code Guide|Code-Guide#overriding-by-rank]].
+
+`icon: enabled;` restores an icon using its stored properties.
+
 The `"enabled"|"disabled"` override will enable/disable the minimap icon, but still preserve inherited properties. This you can re-enable an icon in a nested block and still maintain prior stylings without needing to re-declare them.
 
 # icon-size
@@ -322,7 +326,9 @@ The "Shape" field of `MinimapIcon` without modifying other values
 
 # pillar
 ### Usage
-`pillar: <color:EffectColor> [duration:"Permanent"|"Temporary" (Default: "Permanent")]`
+`pillar: <color:EffectColor> [duration:"Permanent"|"Temporary"]`
+
+Omitting duration preserves the duration supplied by earlier styles. A pillar is permanent when a style has yet to supply its duration.
 
 `pillar: <"enabled"|"disabled">`
 
@@ -331,12 +337,16 @@ The "Shape" field of `MinimapIcon` without modifying other values
 
 `pillar: Cyan Temporary;`
 
-`pillar: enabled`
+`pillar: enabled;`
 
 ### .filter mapping
 `PlayEffect`
 
 ### Remarks
+A pillar needs a color before it appears in the output. You can supply the color and duration in separate classes.
+
+`pillar: enabled;` restores a pillar using its stored properties.
+
 The `"enabled"|"disabled"` override will enable/disable the pillar effect, but still preserve inherited properties. This you can re-enable a pillar in a nested block and still maintain prior stylings without needing to re-declare them.
 
 # pillar-color

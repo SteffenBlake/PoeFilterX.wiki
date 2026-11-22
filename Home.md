@@ -5,21 +5,29 @@
 ## [[Join our Discord!|https://discord.gg/fmHqU3yza3]]
 
 # [[Getting Started!|Getting-Started]]
+
 * [[Installation]]
 * [[Your first project|Your-First-Project]]
-* [[Code Guide|Code-Guide]]
+* [[Using VS Code|VS-Code]]
+* [[Agent Skills|Agent-Skills]]
 
 # Commands
 
-* [[Version|Commands#Version]]
-* [[Help|Commands#Help]]
-* [[Update|Commands#Update]]
-* [[Build|Commands#Build]]
+* [[Version|Commands#version]]
+* [[Help|Commands#help]]
+* [[Init|Commands#init]]
+* [[Build|Commands#build]]
+* [[Restore|Commands#restore]]
+* [[Check|Commands#check]]
 
-# Syntax
+# Writing Your Filter
+
 * [[Code Guide|Code-Guide]]
+* [[Filter Conditions|FilterX-Conditions]]
 * [[Styles]]
-* [[Cheat Sheet]]
+* [[Cheat Sheet|Cheat-Sheet]]
+* [[Packages]]
+* [[Inspecting Items|Inspecting-Items]]
 
 
 

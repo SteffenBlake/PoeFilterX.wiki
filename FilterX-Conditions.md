@@ -19,19 +19,23 @@ No Actions are currently supported. Please use Filter Style Sheets and the Style
 
 ### Remarks
 
-At this time, at compilation time if no style is found to match the `stylename` arguments an error will be logged and all compilation will halt. The `stylename` does *not* currently need to be declared before the Filter Block, you may consume style names that are declared later on in any of your filter files, as long as the style exists by the end of all parsing then it will work.
+Style names are case sensitive and can be declared later in an imported stylesheet.
+
+A block that passes its `HasValue` and `IsTrue` guards must reference declared styles. An undeclared style produces a build error naming the missing class.
 
 ## HasValue
 ### Usage
-`HasValue [value string[]....]`
+`HasValue [value string[]...];`
 
 ### Example
 `HasValue %MyInjectedVariable%;`
 
 ### Remarks
-`HasValue` will parse whether everything that comes after it is, or is not, null/empty/whitespace. Since this is deterministic for normal script args its only purpose is meant for injected variables which are not compile time constants.
+`HasValue` passes when its arguments contain any text other than whitespace. For example, `HasValue %FirstList% %SecondList%;` passes when either list supplies a value.
 
-If `HasValue` does not pass (the argument(s) are null/empty/whitespace), the **Entire block will be skipped**, that means it will not show up at all in the output filter file.
+To require both lists, use separate commands: `HasValue %FirstList%;` and `HasValue %SecondList%;`.
+
+Every `HasValue` command in a block must pass, including inherited commands. A failed check skips the block and its children.
 
 This is intended to be used in cases where the Injected Variable has the potential to be null/empty, and rather than creating a now invalid block you would prefer the block not be created at all.
 
@@ -53,26 +57,21 @@ It could potentially occur that the variable `ExaltTier_DivinationCard` is an Em
     Style exalt-tier;
 }
 ```
-When a String[] command like `BaseType` has no valid arguments, it is skipped. If we for now ignore the functionality of HasValue for the moment, this would effectively result in the following block:
+An empty `BaseType` command contributes no condition. In this example, `HasValue` skips the block.
 
-```
-{
-    Style exalt-tier;
-}
-```
-Which would inherently apply the style to everything since the filtering has now been removed.
-
-However, due to `HasValue`'s behavior, this won't occur. The entire block will be prevented and nothing from it will be written out to the `.filter` file.
+Guards also matter when a block has other conditions. For example, if this block inherited `Class "Divination Card";`, losing its `BaseType` condition would broaden it to match that entire class. `HasValue` keeps the rule dependent on its intended list of base types.
 
 ## IsTrue
 ### Usage
-`IsTrue [value:Boolean]`
+`IsTrue [value:Boolean];`
 
 ### Example
 `IsTrue %MyInjectedBoolean%;`
 
 ### Remarks
-`IsTrue` will parse the next variable expecting either `True` or `False`. If the value is `False` the entire block, much like `HasValue`, will not be parsed out to the filter file and will be skipped by the transpiler.
+`IsTrue` accepts `True` or `False`. A `False` value skips the block and its children, including children that declare another `IsTrue` command.
+
+An empty argument contributes no check. To require a supplied value as well, use `HasValue %MyInjectedBoolean%;` before `IsTrue %MyInjectedBoolean%;`.
 
 The intended use for this command is to provide programmatic capability for one to Enable/Disable entire portions of their code via an injected boolean value.
 

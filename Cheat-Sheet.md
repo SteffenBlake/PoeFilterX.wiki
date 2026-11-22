@@ -30,7 +30,7 @@ font-color-red: <red:int 0-255>
 font-color-blue: <blue:int 0-255>
 font-color-green: <green:int 0-255>
 
-font-size: <size:int 18-100>
+font-size: <size:int 1-45>
 
 bg-color: <color:hexcolor>
 bg-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
@@ -40,12 +40,13 @@ bg-color-blue: <blue:int 0-255>
 bg-color-green: <green:int 0-255>
 
 alert: <"enabled"|"disabled">
-alert: <id:int 1-16> [volume: int 0-300] ["global"(default)|"positional"]
+alert: <id:int 1-16> [volume:int 0-300] [style:"global"|"positional"]
 alert-id: <id:int 1-16>
 alert-volume: <volume:int 0-300>
 alert-style: <"global"|"positional">
 
 alert-path: <path:string>
+alert-path: <"enabled"|"disabled">
 
 drop-sound: <"enabled"|"disabled">
 
@@ -56,7 +57,7 @@ icon-color: <color:EffectColor>
 icon-shape: <shape:IconShape>
 
 pillar: <"enabled"|"disabled">
-pillar: <color:EffectColor> [duration:"Permanent"|"Temporary" (Default: "Permanent")]
+pillar: <color:EffectColor> [duration:"Permanent"|"Temporary"]
 pillar-color: <color:EffectColor>
 pillar-duration: <duration:"Permanent"|"Temporary">
 ```
@@ -72,7 +73,7 @@ Note:
 # Advanced Filter Commands
 
 ```
-Style [stylename string[]...]
-HasValue [value string[]....]
-IsTrue [value:Boolean]
+Style [stylename string[]...];
+HasValue [value string[]...];
+IsTrue [value:Boolean];
 ```

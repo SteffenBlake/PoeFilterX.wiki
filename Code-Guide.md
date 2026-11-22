@@ -78,8 +78,6 @@ In other words, if you're `.filterx` file declares blocks as:
 
 This will produce a filter file that would declare blocks in order of C -> B -> A -> Root.
 
-**I currently am planning however to add an option flag you can declare at the start of the file to set the order blocks are parsed out in, for those that want it in reverse order still**
-
 ## Commands
 
 So what's a command? Well, pretty much everything is. Each line of code declares a command, most of which should be familiar to anyone who's worked with `.filter` files, with the addition of the new (and very important! `Style` command, which we will get to later.
@@ -183,7 +181,9 @@ Which means the Child/Second block will only match items with a quality greater 
 
 ### Append
 
-The final possibility is for **Non Operator** list based Commands. When you declare a child's command of the same type as the parents, the Child's list effectively is appended to the Parents.
+List conditions such as `Class` and `BaseType` combine their values when they use the same operator. Leaving out the operator means `=`, so a child's `Class` list is appended to its parent's `Class` list in the example below.
+
+Different operators remain separate conditions. For example, `BaseType "Ring";` and `BaseType ! "Iron";` keep both comparisons.
 
 So for example:
 ```
@@ -210,18 +210,18 @@ The next difference you might notice is that **.filterx files use semicolon deli
 
 For example this command:
 ```
-HasInfluence "Shaper" "Elder" "Crusader" "Hunter" "Redeemer" "Warlord" "None";`
+HasInfluence "Shaper" "Elder" "Crusader" "Hunter" "Redeemer" "Warlord" "None";
 ```
 Works *exactly* the same as this command:
 ```
 HasInfluence 
     "Shaper" "Elder" "Crusader" "Hunter" 
-    "Redeemer" "Warlord" "None";`
+    "Redeemer" "Warlord" "None";
 ```
 
 ## Abstract Blocks
 
-In v3.22.0 the ability to define an Abstract Block was added. Abstract Filter Blocks work the same as a normal one, but with one key difference. Abstract Blocks will **not** serialize their output to the resulting .filter file. Keep in mind however that any *normal* child blocks defined within the parent Abstract Block, will still inherit from it as normal and serialize just fine.
+Abstract blocks provide conditions and styles for their children. Only their ordinary child blocks appear in the resulting `.filter` file.
 
 You define an abstract block the same way as a normal one, however you use the `[` / `]` brackets, instead of the usual `{` / `}` braces.
 
@@ -285,7 +285,13 @@ Now that trailing encapsulating parent block doesn't produce output, *but* the c
 
 ## Using statements
 
-Finally, and one of the more powerful features of PoeFilterX, is the ability to reference other separate files. When you do this it effectively injects that entire file's blocks in the spot you called the `using` statement.
+You can split your filter across files with `using` statements. Paths are relative to the file containing the statement, and paths with spaces can be quoted.
+
+Place `using` statements at the file root. Imported filters inherit the importing file's root conditions and styles, while keeping a root block of their own.
+
+Commands at an imported file's root apply to that file and its children. Other blocks in the importing file keep their own conditions and styles.
+
+Importing the same file again repeats its contribution.
 
 For example if you had these two files:
 
@@ -354,7 +360,9 @@ Which is substantially easier to manage than one giant monolithic `.filter` file
 
 ## Comments
 
-The same as normal `.filter` files, code comments are declared with the `#` character:
+In `.filterx` files, comments begin with `#` and continue to the end of the line.
+
+In `.fss` files, put comments between `/*` and `*/`, for example `/* Styles for currency */`.
 
 ```
 # You can comment your code like this!
@@ -373,7 +381,9 @@ class-name {
 }
 ```
 
-`class-name` can be any alpha-numeric kebab case string you wish, and it declares the **Style Class**. Everything declared in the braces `{ ... }` (called a **Style Block**) after it are the **Style Commands** associated with that **Style Class**
+`class-name` declares the **Style Class**. This guide uses names like `high-value` and `gear`. Style names are case sensitive.
+
+Everything inside the braces `{ ... }` is a **Style Command** belonging to that class.
 
 ## The Style Command
 
@@ -385,7 +395,11 @@ All of the **Style Commands** those classes declared in their blocks will be inv
 
 ## Style Rank
 
-The order you declare your **Style Classes** matters. Classes are executed in the order they were declared in the `.fss` file. This means that the order you declare the style classes in your Style Command in your Filter block **doesn't** matter.
+Styles apply in declaration order. Imported stylesheets contribute their declarations where their `using` statement appears.
+
+You can declare the same class name again to add or override properties later. All matching declarations apply in order.
+
+The order of names in `Style class-a class-b;` leaves that declaration order intact. Repeating a name in the `Style` command applies the same class once.
 
 For example given the following Style Classes:
 
@@ -415,6 +429,16 @@ It would be the same as if it also declared:
 ```
 
 `class-a` will apply its styles first, *then* `class-b` will apply its respective changes.
+
+## Which Blocks Produce Output?
+
+Apply a style with `Style` to include a block in your filter. Children inherit their parent's styles, so you can set a default at the file root.
+
+Ordinary `{ ... }` blocks also need at least one condition, either declared directly or inherited.
+
+A file's root block can provide a fallback rule with no conditions when its styles produce an action, such as a background color.
+
+Abstract `[ ... ]` blocks provide inherited conditions and styles for their children. A failed `HasValue` or `IsTrue` guard skips the guarded block and its children.
 
 ## Style List
 
@@ -550,7 +574,13 @@ You may also (and this is the recommended way) inject variables via .json files,
 }
 ```
 
-All injected variable json files must be in the form of a Dictionary of String Arrays, anything else will cause errors.
+Each variable in a JSON file must be an array of strings, as shown above.
+
+Place the `using` statement before commands that consume its variables. When imported JSON files supply the same key, their arrays are combined and duplicate values are removed.
+
+Environment variables override imported JSON values. Command line variables override environment variables.
+
+A missing variable expands to an empty value. Use `HasValue` to guard rules that depend on it.
 
 ## Usings
 
@@ -560,9 +590,9 @@ All injected variable json files must be in the form of a Dictionary of String A
 using MyVariables.json;
 ```
 
-**Note: .filterx files can reference both .filterx files and .fss files, BUT, .fss files can ONLY reference .fss files**
+A `.filterx` file can use `.filterx`, `.fss`, and `.json` files. A `.fss` file can use other `.fss` files.
 
-This is to prevent easily having circular dependency problems.
+Circular imports produce a build error identifying the import.
 
 ## HasValue Command
 
@@ -570,7 +600,7 @@ An extra command, `HasValue` is added to assist with variable injection as a mec
 
 The usage is
 
-`HasValue %VariableName%`
+`HasValue %VariableName%;`
 
 HasValue when present in a block will enable/disable the rendering of that block (and all children) based on whether *any* characters/text is present inside of `VariableName` (or any other Variable Name you provide)
 
@@ -583,20 +613,18 @@ BaseType  ;
 Which will cause all sorts of problems. Adding in the `HasValue` check will let you completely drop entire blocks that depend upon an injected variable that *might* be empty.
 
 A good example of this would be if you use variables to load price data from poe.ninja and then organize it into "tiers" of value. It's quite possible one of your tiers though ends up empty, and you'd want to disable the associated rules for that tier at compile time!
-# node_modules
+# Packages
 
-One final addition is the special reserved character `@` for using statements, which shortcuts out to the `node_modules` folder at the root of the executing directory.
+You can use filters, stylesheets, and variable files from Git repositories.
 
-For those unfamiliar, this is the folder the package manager NPM uses for package management, and serves the key purpose of enabling installation of fellow community members filterx packages!
+First declare a package at the top level of your entrypoint:
 
-As an example, the following using statament *regardless* of what file it is in:
+`import freddy from "https://github.com/Freddy/freddies-fancy-filter-pack.git";`
 
-```
-using @Freddy/freddies-fancy-filter-pack/main.filterx;
-```
+Then choose the file you want to use:
 
-Will resolve to `<project root>/node_modules/Freddy/freddies-fancy-filter-pack/main.filterx`
+`using @freddy/main.filterx;`
 
-This includes even if one NPM module has an `@` inclusion for another "nested" NPM module. The details of how NPM, module nesting, and whatnot is out of the scope of this project as that is effectively the entire process of "how to be a javascript developer", but for specific details on how to install and consume from a community member's package you will need to ask them.
+`freddy` is the alias you chose in the `import` statement. Paths beginning with `@freddy/` refer to files inside that package.
 
-(Its probably something along the lines of `npm install their-package-name`)
+See [[Packages]] for restoring packages, updating them, and pinning a version.

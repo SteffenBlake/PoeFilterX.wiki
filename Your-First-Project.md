@@ -1,8 +1,8 @@
-Alright, everything is installed and you have confirmed the command `poefilterx version` outputs something reasonable. Let's make our first filter!
+Alright, PoeFilterX is installed. Let's make our first filter!
 
 # Before you get started
 
-Please ensure you have installed PoeFilterX via NPM (AKA the Toucan Way), otherwise portions of this guide won't work!
+Install the PoeFilterX extension for VS Code to follow along. Terminal commands are included too, if you're using the command line tool.
 
 See here: [[Installation|Installation]]
 
@@ -24,15 +24,17 @@ A PoeFilterX project is effectively composed of three types of files.
 
 # Initialization
 
-We can use the `init` command to quickly bootstrap a template PoeFilterX project, just point your terminal to a directory you wish to create the project folder in and execute `poefilterx init`, and it will walk you through the bootstrap process.
+Open the Command Palette in VS Code and run **PoeFilterX: Initialize Project**. Enter `My First Filter` as the project name, then choose the directory where you want to create it.
 
-Once that is done, feel free to check out the files and project
+From a terminal, you can do the same thing with `poefilterx init --name "My First Filter"`.
 
-Paste add following into the respective files and save them.
+Open the new `my-first-filter` folder in VS Code. Inside you'll find `entrypoint.filterx` and `my-first-filter.fss`.
 
-`main.filterx`:
+Replace their contents with the examples below and save both files.
+
+`entrypoint.filterx`:
 ```
-using main.fss;
+using my-first-filter.fss;
 
 Style hidden;
 {
@@ -47,7 +49,7 @@ Style hidden;
 }
 ```
 
-`main.fss`:
+`my-first-filter.fss`:
 ```
 hidden {
     show: false;
@@ -70,12 +72,11 @@ gear {
 }
 ```
 
-Next, open up your preferred Terminal in that location
+Open the Command Palette and run **PoeFilterX: Build**.
 
-* VS-Code - Terminal > New Terminal
-* Windows - Shift+Right click inside the folder > "Open Powershell window here"
+From a terminal opened in the `my-first-filter` folder, run `poefilterx`.
 
-And in the terminal run the command `npm run build`, if all goes well it should auto-detect `main.filterx` and transpile it into `main.filter` in the same directory.
+This builds `entrypoint.filterx` into `entrypoint.filter` in the same directory.
 
 If you open that new .filter file up, you should see the following:
 
@@ -83,14 +84,14 @@ If you open that new .filter file up, you should see the following:
 Show
 	ItemLevel < 60
 	Rarity = Rare
-	Class "Body Armours" "Helmets" "Gloves" "Boots"
+	Class = "Body Armours" "Helmets" "Gloves" "Boots"
 	Identified True
 	SetBackgroundColor 255 255 255 255
 	MinimapIcon 2 Red Diamond
 
 Show
 	Rarity = Rare
-	Class "Body Armours" "Helmets" "Gloves" "Boots"
+	Class = "Body Armours" "Helmets" "Gloves" "Boots"
 	Identified True
 	SetBackgroundColor 255 255 255 255
 	MinimapIcon 2 Red Diamond
