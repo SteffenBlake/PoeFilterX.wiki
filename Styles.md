@@ -25,6 +25,23 @@ Mapping to the Alpha/Red/Green/Blue fields of a color. The latter assumes an Alp
 
 For example: `0xFFFFFFFF` would be White.
 
+## NamedColor
+
+`font-color`, `border-color`, and `bg-color` accept all 148 [CSS named colors](https://www.w3.org/TR/css-color-4/#named-colors), including spelling aliases such as `gray`/`grey` and `aqua`/`cyan`. Names are case-insensitive and need no quotes.
+
+Named colors compile to the same RGBA values as their six-digit hex equivalents, with alpha 255 even for `bg-color`. `transparent` compiles to `0 0 0 0`. Use a component setter to adjust alpha:
+
+```fss
+accent {
+    font-color: black;
+    border-color: RebeccaPurple;
+    bg-color: transparent;
+    border-color-alpha: 128;
+}
+```
+
+`currentColor` and system color keywords are unsupported. Icons and pillars use the separate `EffectColor` list below.
+
 ## Integer
 
 Value of 0 or more.
@@ -83,6 +100,8 @@ Specific list of string for minimap icon shapes
 ### Usage
 `border-color: <color:hexcolor>`
 
+`border-color: <color:NamedColor>`
+
 `border-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
@@ -125,6 +144,8 @@ Writes the Green field of `SetBorderColor` **without** modifying the other field
 ### Usage
 `font-color: <color:hexcolor>`
 
+`font-color: <color:NamedColor>`
+
 `font-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]`
 
 ### .filter mapping
@@ -166,6 +187,8 @@ Writes the Green field of `SetTextColor` **without** modifying the other fields.
 # bg-color
 ### Usage
 `bg-color: <color:hexcolor>`
+
+`bg-color: <color:NamedColor>`
 
 `bg-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]`
 

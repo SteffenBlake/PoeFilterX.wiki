@@ -3,6 +3,7 @@
 <required> [optional: (default val)]
 
 HexColor: 0xAARRGGBB or 0xRRGGBB
+NamedColor: any CSS color name (case-insensitive, no quotes), e.g. black or rebeccapurple; transparent
 Integer: integer
 Boolean: True/False
 String: "string"
@@ -17,6 +18,7 @@ Array: Type[], space delimited, E.G. String[] => "ValueA" "ValueB" "ValueC"
 show: <Boolean>
 
 border-color: <color:hexcolor>
+border-color: <color:NamedColor>
 border-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
 border-color-alpha: <alpha:int 0-255>
 border-color-red: <red:int 0-255>
@@ -24,6 +26,7 @@ border-color-blue: <blue:int 0-255>
 border-color-green: <green:int 0-255>
 
 font-color: <color:hexcolor>
+font-color: <color:NamedColor>
 font-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
 font-color-alpha: <alpha:int 0-255>
 font-color-red: <red:int 0-255>
@@ -33,6 +36,7 @@ font-color-green: <green:int 0-255>
 font-size: <size:int 1-45>
 
 bg-color: <color:hexcolor>
+bg-color: <color:NamedColor>
 bg-color: <red:int 0-255> <green:int 0-255> <blue:int 0-255> [alpha:int 0-255]
 bg-color-alpha: <alpha:int 0-255>
 bg-color-red: <red:int 0-255>
@@ -61,6 +65,8 @@ pillar: <color:EffectColor> [duration:"Permanent"|"Temporary"]
 pillar-color: <color:EffectColor>
 pillar-duration: <duration:"Permanent"|"Temporary">
 ```
+
+Named colors use alpha 255; `transparent` is `0 0 0 0`. Use `font-color-alpha`, `border-color-alpha`, or `bg-color-alpha` to override alpha. See [[Styles#namedcolor]] for details.
 
 # Filter Conditions
 
