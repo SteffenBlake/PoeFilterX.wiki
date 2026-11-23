@@ -12,9 +12,17 @@ Usage: `poefilterx --help`
 
 For help with a particular command, add `--help` after its name, for example `poefilterx build --help`.
 
+# Configuration
+
+Commands read `.poefilterx.json` and an optional profile, followed by environment variables and explicit CLI arguments. See [[Configuration]] for the file format and examples.
+
+* `--profile` — Load `.poefilterx.<profile>.json` after the base configuration.
+* `--package-overrides` — Supply a JSON object mapping repository URLs to local package directories.
+* `--package-cache` — Set the package cache directory.
+
 # Init
 
-Creates a project folder containing `entrypoint.filterx` and a stylesheet named after your project. This is a good place to start!
+Creates a project folder containing `entrypoint.filterx`, a stylesheet named after your project, base and dev configuration files, and a `.gitignore` that ignores the dev profile. This is a good place to start!
 
 Usage: `poefilterx init`
 
@@ -31,7 +39,7 @@ Usage: `poefilterx build [path]`
 
 Build is also the default command, so `poefilterx` and `poefilterx entrypoint.filterx` work too.
 
-When you omit the path, PoeFilterX looks in the current directory for `entrypoint.filterx` or a filename ending in `.entrypoint.filterx`. If several match, supply the path you want to build.
+When you omit the path, PoeFilterX uses the configured `entrypoint`, or discovers `entrypoint.filterx` or a filename ending in `.entrypoint.filterx` in the project root. If several match, supply the path you want to build. See [[Configuration]] for project discovery, profiles, and settings.
 
 * `--path` / `--p` — Input file, as an alternative to the positional path.
 * `--output` / `--o` — Output file. Defaults to the input file's path with its extension changed to `.filter`.
@@ -48,7 +56,7 @@ Downloads the Git packages declared by your entrypoint.
 
 Usage: `poefilterx restore [path]`
 
-Omit the path to discover an entrypoint in the current directory, using the same rules as Build.
+Omit the path to select an entrypoint using the same configuration and discovery rules as Build.
 
 * `--update` — Update packages with unpinned declarations to their repositories' latest HEAD commits.
 * `--locked` — Require a matching lockfile and preserve its contents.

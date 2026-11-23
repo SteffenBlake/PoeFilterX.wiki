@@ -53,3 +53,5 @@ Explicitly pinned packages keep their selected commits when you run `restore --u
 Use `poefilterx build --locked` to require a lockfile matching your package declarations.
 
 Use `poefilterx build --no-restore` to build with packages already present in the local cache.
+
+For local package development, use [[package overrides|Configuration#working-on-a-local-package]] to keep the GitHub import while testing changes in your checkout.

@@ -19,6 +19,7 @@ Choose the PoeFilterX skills you want and the coding agents you use. The install
 * `poefilterx-fss` — Style classes, colors, fonts, icons, sounds, and pillars.
 * `poefilterx-build` — Tool installation, project creation, builds, errors, and game filter folders.
 * `poefilterx-inspect` — Testing copied items and tracing matching rules and styles.
+* `poefilterx-configuration` — Project settings, profiles, environment variables, and local package overrides.
 * `poefilterx-packages` — Git packages, restore, updates, commit pins, and lockfiles.
 
 To choose a particular skill from the command line, run:

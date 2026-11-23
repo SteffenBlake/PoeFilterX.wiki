@@ -29,6 +29,7 @@
 * [[Styles]]
 * [[Cheat Sheet|Cheat-Sheet]]
 * [[Packages]]
+* [[Configuration]]
 * [[Inspecting Items|Inspecting-Items]]
 
 
